@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header bg-primary text-white p-3 rounded-top-4 d-flex align-items-center">
+                <i class="fas fa-robot me-2 fs-4"></i>
+                <h4 class="mb-0">AI Task Assistant</h4>
+            </div>
+            <div class="card-body bg-light" id="chat-window"
+                style="height: 400px; overflow-y: auto; display: flex; flex-direction: column;">
+                <div class="chat-message ai-message bg-white p-3 rounded-3 shadow-sm mb-3 align-self-start"
+                    style="max-width: 80%;">
+                    Hello! I'm your AI assistant. I can help you with your tasks, projects, or any questions about the
+                    platform. How can I assist you today?
+                </div>
+            </div>
+            <div class="card-footer bg-white p-3 rounded-bottom-4">
+                <form id="chat-form" class="d-flex">
+                    {% csrf_token %}
+                    <input type="text" id="user-input" class="form-control rounded-pill me-2 border-primary"
+                        placeholder="Type your message..." required>
+                    <button type="submit" class="btn btn-primary rounded-circle shadow">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .ai-message {
+        border-left: 4px solid #0d6efd;
+    }
+
+    .user-message {
+        border-right: 4px solid #198754;
+    }
+
+    #chat-window::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    #chat-window::-webkit-scrollbar-thumb {
+        background: #ccc;
+        border-radius: 10px;
+    }
+</style>
+
+<script>
+    document.getElementById('chat-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('user-input');
+        const message = input.value;
+        if (!message) return;
+
+        appendMessage(message, 'user');
+        input.value = '';
+
+        fetch("{% url 'get_ai_response' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: "message=" + encodeURIComponent(message)
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.reply) {
+                    appendMessage(data.reply, 'ai');
+                } else {
+                    appendMessage("Sorry, I encountered an error.", 'ai');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                appendMessage("Connection error occurred.", 'ai');
+            });
+    });
+
+    function appendMessage(text, sender) {
+        const chatWindow = document.getElementById('chat-window');
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `chat-message ${sender}-message p-3 rounded-3 shadow-sm mb-3 align-self-${sender === 'user' ? 'end' : 'start'}`;
+        msgDiv.style.maxWidth = '80%';
+        msgDiv.style.backgroundColor = sender === 'user' ? '#e9f7ef' : '#fff';
+        msgDiv.innerText = text;
+        chatWindow.appendChild(msgDiv);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+</script>
+{% endblock %}

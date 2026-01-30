@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}My Profile - ETMS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h2 class="mb-4">My Profile</h2>
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    {% if user.profile_pic %}
+                    <img src="{{ user.profile_pic.url }}" class="img-fluid rounded-circle mb-3"
+                        style="width: 150px; height: 150px; object-fit: cover;">
+                    {% else %}
+                    <i class="bi bi-person-circle display-1 text-muted"></i>
+                    {% endif %}
+                    <p><strong>Role:</strong> {{ user.get_role_display }}</p>
+                </div>
+                <div class="col-md-8">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="card p-5">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, {{ user.email }}. You have full access to analytics and reports.</p>
+</div>
+{% endblock %}
+<!-- slide -->
+{% extends 'base.html' %}
+{% block title %}Manager Dashboard{% endblock %}
+{% block content %}
+<div class="card p-5">
+    <h1>Manager Dashboard</h1>
+    <p>Welcome, {{ user.email }}. You can assign tasks and monitor your team.</p>
+</div>
+{% endblock %}
+<!-- slide -->
+{% extends 'base.html' %}
+{% block title %}Employee Dashboard{% endblock %}
+{% block content %}
+<div class="card p-5">
+    <h1>Employee Dashboard</h1>
+    <p>Welcome, {{ user.email }}. You can update your tasks and view your progress.</p>
+</div>
+{% endblock %}

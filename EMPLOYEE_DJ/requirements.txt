@@ -1,0 +1,14 @@
+django
+django-environ
+pandas
+openpyxl
+reportlab
+channels
+daphne
+channels-redis
+google-generativeai
+django-crispy-forms
+crispy-bootstrap5
+pillow
+python-dotenv
+mysqlclient

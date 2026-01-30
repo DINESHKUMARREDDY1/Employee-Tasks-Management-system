@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Manager Dashboard - ETMS{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card p-5">
+            <h1>Manager Dashboard</h1>
+            <p>Monitor your team's performance and task progress.</p>
+            <div class="mt-4">
+                <a href="{% url 'task_create' %}" class="btn btn-primary me-2">Assign New Task</a>
+                <a href="{% url 'project_create' %}" class="btn btn-outline-primary">New Project</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5>Team Task Progress</h5>
+            <canvas id="teamChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const statusData = {{ task_stats| safe }};
+    new Chart(document.getElementById('teamChart'), {
+        type: 'pie',
+        data: {
+            labels: Object.keys(statusData),
+            datasets: [{
+                data: Object.values(statusData),
+                backgroundColor: ['#6c757d', '#0d6efd', '#6f42c1', '#198754']
+            }]
+        }
+    });
+</script>
+{% endblock %}

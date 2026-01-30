@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Employee Dashboard - ETMS{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card p-5 mb-4">
+            <h1>Welcome Back!</h1>
+            <p class="lead">You have {{ total_tasks }} total tasks assigned.</p>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="text-center p-3 border rounded">
+                        <h2 class="text-success">{{ completed_tasks }}</h2>
+                        <p class="text-muted">Completed</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center p-3 border rounded">
+                        <h2 class="text-primary">{{ pending_tasks }}</h2>
+                        <p class="text-muted">Pending</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center p-3 border rounded">
+                        <h2 class="text-danger">0</h2>
+                        <p class="text-muted">Overdue</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4">
+                <a href="{% url 'my_tasks' %}" class="btn btn-primary">Go to My Tasks</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4">
+            <h5>My Productivity</h5>
+            <hr>
+            <div class="text-center">
+                <!-- Simple circular progress or just summary for now -->
+                <i class="bi bi-person-check display-1 text-primary"></i>
+                <p class="mt-3">Keep up the good work!</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
